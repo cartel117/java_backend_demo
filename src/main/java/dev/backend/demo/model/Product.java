@@ -168,11 +168,14 @@ public class Product {
     }
 
     public String getImageUrl() {
-        return imageUrl;
+        // Keep the API response independent of any historical Azure Blob URL.
+        // The static file is served by this Spring Boot application.
+        return "/images/product-default.svg";
     }
 
     public void setImageUrl(String imageUrl) {
-        this.imageUrl = imageUrl;
+        // Retain this setter for JSON/API compatibility, but do not save incoming
+        // external image URLs. Product images now use the local default asset.
     }
 
     @Override
